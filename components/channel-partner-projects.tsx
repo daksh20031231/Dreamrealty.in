@@ -1,8 +1,9 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, ExternalLink, MapPin } from 'lucide-react'
+import Image from 'next/image'
 
 const projects = [
   {
@@ -23,14 +24,6 @@ const projects = [
 
 export function ChannelPartnerProjects() {
   const [activeIndex, setActiveIndex] = useState(0)
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveIndex((current) => (current + 1) % projects.length)
-    }, 5000)
-
-    return () => clearInterval(interval)
-  }, [])
 
   const goToPrevious = () => {
     setActiveIndex((current) => (current - 1 + projects.length) % projects.length)
@@ -79,11 +72,15 @@ export function ChannelPartnerProjects() {
                   aria-label={`Open ${project.name} project page`}
                 >
                   <div className="grid min-h-[520px] grid-cols-1 lg:grid-cols-[1.15fr_0.85fr]">
-                    <div className="relative overflow-hidden bg-muted lg:h-auto">
-                      <img
+                    <div className="relative aspect-square overflow-hidden bg-muted lg:aspect-auto lg:h-auto">
+                      <Image
                         src={project.image}
                         alt={`${project.name} launch poster`}
-                        className="aspect-square h-auto w-full object-contain transition-transform duration-700 group-hover:scale-[1.02] lg:h-full lg:object-cover lg:group-hover:scale-105"
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 55vw"
+                        quality={75}
+                        loading={activeIndex === 0 && project.name === projects[0].name ? 'eager' : 'lazy'}
+                        className="object-contain transition-transform duration-700 group-hover:scale-[1.02] lg:object-cover lg:group-hover:scale-105"
                       />
                       <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/45 to-transparent lg:hidden" />
                     </div>

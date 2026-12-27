@@ -2,7 +2,8 @@
 
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import Image from 'next/image'
 
 const heroSlides = [
   { image: '/Hero_section_images/Prestige Falcon City.jpg', name: 'Prestige Falcon City' },
@@ -13,13 +14,8 @@ const heroSlides = [
   { image: '/Hero_section_images/Sobha Arena.jpg', name: 'Sobha Arena' },
 ]
 
-const fallbackHeroImage = '/Hero_section_images/Assets Canvas and Cove.jpg'
-const heroBrandText = 'DreamRealty.in'
-
 export function Hero() {
   const [currentImage, setCurrentImage] = useState(0)
-  const [typedBrand, setTypedBrand] = useState('')
-  const [isDeletingBrand, setIsDeletingBrand] = useState(false)
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -27,32 +23,6 @@ export function Hero() {
     }, 5000)
     return () => clearInterval(interval)
   }, [])
-
-  useEffect(() => {
-    const isComplete = typedBrand === heroBrandText
-    const isEmpty = typedBrand.length === 0
-    const delay = isComplete ? 1400 : isEmpty && isDeletingBrand ? 500 : isDeletingBrand ? 50 : 95
-
-    const timeout = setTimeout(() => {
-      if (isComplete && !isDeletingBrand) {
-        setIsDeletingBrand(true)
-        return
-      }
-
-      if (isEmpty && isDeletingBrand) {
-        setIsDeletingBrand(false)
-        return
-      }
-
-      setTypedBrand((current) =>
-        isDeletingBrand
-          ? heroBrandText.slice(0, Math.max(current.length - 1, 0))
-          : heroBrandText.slice(0, current.length + 1)
-      )
-    }, delay)
-
-    return () => clearTimeout(timeout)
-  }, [typedBrand, isDeletingBrand])
 
   return (
     <section className="relative min-h-[calc(100vh-80px)] flex items-center justify-center overflow-hidden">
@@ -76,9 +46,9 @@ export function Hero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.2 }}
-              className="inline-block px-4 py-2 bg-secondary rounded-full"
+              className="inline-block rounded-full bg-secondary px-4 py-2"
             >
-              <p className="text-sm font-medium text-foreground">Bengaluru Real Estate Consultants</p>
+              <p className="text-sm font-medium text-foreground">Real estate services for Bengaluru</p>
             </motion.div>
 
             <motion.h1
@@ -87,11 +57,8 @@ export function Hero() {
               transition={{ delay: 0.3 }}
               className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-balance"
             >
-              <span className="block">Find, Rent and Manage Properties with</span>
-              <span className="mt-2 flex min-h-[1.1em] min-w-[10.5ch] items-baseline text-primary">
-                {typedBrand}
-                <span className="ml-1 h-[0.9em] w-[3px] animate-pulse rounded-full bg-accent" />
-              </span>
+              <span className="block">Real estate support for</span>
+              <span className="mt-2 block text-primary">Bengaluru owners and tenants</span>
             </motion.h1>
 
             <motion.p
@@ -100,7 +67,7 @@ export function Hero() {
               transition={{ delay: 0.4 }}
               className="text-lg text-foreground/70 leading-relaxed text-balance max-w-xl"
             >
-              Dream Realty helps clients rent, buy, sell and manage properties across Bengaluru, including South Bengaluru, Kanakapura Road, Bannerghatta Road and leading gated communities.
+              Dream Realty helps people find homes, owners rent or manage property, and buyers and sellers move through their next decision. Our team also supports interiors, home loans, and new project launches.
             </motion.p>
 
             <motion.div
@@ -110,12 +77,12 @@ export function Hero() {
               className="flex flex-col sm:flex-row gap-4 pt-4"
             >
               <motion.a
-                href="#regions"
+                href="/listings"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 className="px-8 py-3 bg-primary text-primary-foreground rounded-lg font-semibold flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors"
               >
-                Where We Operate
+                View available listings
                 <ArrowRight className="w-5 h-5" />
               </motion.a>
               <motion.a
@@ -124,7 +91,7 @@ export function Hero() {
                 whileTap={{ scale: 0.95 }}
                 className="px-8 py-3 border-2 border-primary text-primary rounded-lg font-semibold hover:bg-primary/10 transition-colors"
               >
-                Explore Services
+                Explore our services
               </motion.a>
             </motion.div>
           </motion.div>
@@ -141,42 +108,42 @@ export function Hero() {
               transition={{ duration: 4, repeat: Infinity }}
               className="relative w-full h-full"
             >
-              {heroSlides.map((slide, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: currentImage === index ? 1 : 0 }}
-                  transition={{ duration: 1 }}
-                  className="absolute inset-0 rounded-2xl overflow-hidden"
-                >
-                  <div className="relative w-full h-full border border-white/20 shadow-2xl">
-                    <img
-                      src={slide.image}
-                      alt={`${slide.name} property showcased by Dream Realty in Bengaluru`}
-                      className="w-full h-full object-cover"
-                      onError={(event) => {
-                        const img = event.currentTarget
-                        img.onerror = null
-                        img.src = fallbackHeroImage
-                      }}
-                    />
-                    <div className="absolute inset-0 bg-black/20" />
-                    <div className="absolute left-6 bottom-6 text-white">
-                      <p className="text-lg font-semibold">
-                        Premium Property {index + 1} - {slide.name}
-                      </p>
-                      <p className="text-sm text-white/80">Dream Realty Showcase</p>
-                    </div>
+              <motion.div
+                key={heroSlides[currentImage].image}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.6 }}
+                className="absolute inset-0 overflow-hidden rounded-2xl"
+              >
+                <div className="relative h-full w-full border border-white/20 shadow-2xl">
+                  <Image
+                    src={heroSlides[currentImage].image}
+                    alt={`${heroSlides[currentImage].name} property in Bengaluru`}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    quality={75}
+                    priority={currentImage === 0}
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-black/20" />
+                  <div className="absolute bottom-6 left-6 text-white">
+                    <p className="text-lg font-semibold">
+                      {heroSlides[currentImage].name}
+                    </p>
+                    <p className="text-sm text-white/80">Bengaluru community</p>
                   </div>
-                </motion.div>
-              ))}
+                </div>
+              </motion.div>
 
               {/* Carousel Indicators */}
               <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
                 {heroSlides.map((_, index) => (
                   <motion.button
                     key={index}
+                    type="button"
                     onClick={() => setCurrentImage(index)}
+                    aria-label={`Show ${heroSlides[index].name}`}
+                    aria-current={currentImage === index ? 'true' : undefined}
                     className={`w-2 h-2 rounded-full transition-all ${
                       currentImage === index ? 'bg-primary w-8' : 'bg-foreground/30'
                     }`}

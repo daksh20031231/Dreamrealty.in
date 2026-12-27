@@ -1,102 +1,121 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
+import { usePathname } from 'next/navigation'
 import { useTheme } from 'next-themes'
-import { Moon, Sun, Menu, X } from 'lucide-react'
+import { Menu, Moon, Sun, X } from 'lucide-react'
 import { motion } from 'framer-motion'
 
+const sectionLinks = [
+  { id: 'about', label: 'About' },
+  { id: 'services', label: 'Services' },
+  { id: 'regions', label: 'Areas' },
+  { id: 'channel-partner-projects', label: 'Projects' },
+  { id: 'join-us', label: 'Join Us' },
+  { id: 'contact', label: 'Contact' },
+]
+
 export function Navbar() {
-  const { theme, setTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
+  const pathname = usePathname()
+  const { resolvedTheme, setTheme } = useTheme()
   const [mobileOpen, setMobileOpen] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  if (!mounted) return null
+  const homeSectionHref = (id: string) => {
+    if (pathname === '/' || (pathname === '/listings' && id === 'contact')) return `#${id}`
+    return `/#${id}`
+  }
+  const linkHref = (id: string) =>
+    id === 'channel-partner-projects' ? '/listings#channel-partner-projects' : homeSectionHref(id)
 
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
-      className="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-md border-b border-border"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          {/* Logo */}
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            className="flex items-center"
-          >
-            <a href="#" className="flex items-center leading-tight">
-              <span className="font-bold text-lg text-foreground">Dream Realty</span>
+    <>
+      <motion.nav
+        initial={{ y: -100 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.5 }}
+        className="fixed inset-x-0 top-3 z-50 mx-auto w-[calc(100%-1rem)] max-w-7xl"
+        aria-label="Main navigation"
+      >
+        <div
+          className={`border border-border/70 bg-background/55 px-3 shadow-lg shadow-foreground/10 backdrop-blur-2xl transition-[border-radius] sm:px-5 lg:px-7 ${
+            mobileOpen ? 'rounded-3xl' : 'rounded-full'
+          }`}
+        >
+          <div className="flex h-14 items-center justify-between lg:h-16">
+            <a href="/" className="flex items-center leading-tight" aria-label="Dream Realty home">
+              <span className="text-lg font-bold text-foreground">Dream Realty</span>
             </a>
-          </motion.div>
 
-          {/* Desktop Menu */}
-          <div className="hidden md:flex items-center space-x-8">
-            <a href="#about" className="text-sm font-medium hover:text-primary transition-colors">About</a>
-            <a href="#regions" className="text-sm font-medium hover:text-primary transition-colors">Regions</a>
-            <a href="#channel-partner-projects" className="text-sm font-medium hover:text-primary transition-colors">Projects</a>
-            <a href="#properties" className="text-sm font-medium hover:text-primary transition-colors">Properties</a>
-            <a href="#services" className="text-sm font-medium hover:text-primary transition-colors">Services</a>
-            <a href="#join-us" className="text-sm font-medium hover:text-primary transition-colors">Join Us</a>
-            <a href="#contact" className="text-sm font-medium hover:text-primary transition-colors">Contact</a>
-          </div>
-
-          {/* Theme Toggle & CTA */}
-          <div className="flex items-center space-x-4">
-            <motion.button
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              className="p-2 rounded-lg hover:bg-secondary transition-colors"
-              aria-label="Toggle theme"
-            >
-              {theme === 'dark' ? (
-                <Sun className="w-5 h-5 text-primary" />
-              ) : (
-                <Moon className="w-5 h-5 text-primary" />
-              )}
-            </motion.button>
-
-            {/* Mobile Menu Button */}
-            <motion.button
-              whileTap={{ scale: 0.95 }}
-              onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden p-2"
-            >
-              {mobileOpen ? (
-                <X className="w-6 h-6" />
-              ) : (
-                <Menu className="w-6 h-6" />
-              )}
-            </motion.button>
-          </div>
-        </div>
-
-        {/* Mobile Menu */}
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t border-border py-4"
-          >
-            <div className="flex flex-col space-y-4">
-              <a href="#about" className="text-sm font-medium hover:text-primary transition-colors">About</a>
-              <a href="#channel-partner-projects" className="text-sm font-medium hover:text-primary transition-colors">Projects</a>
-              <a href="#services" className="text-sm font-medium hover:text-primary transition-colors">Services</a>
-              <a href="#properties" className="text-sm font-medium hover:text-primary transition-colors">Properties</a>
-              <a href="#regions" className="text-sm font-medium hover:text-primary transition-colors">Regions</a>
-              <a href="#join-us" className="text-sm font-medium hover:text-primary transition-colors">Join Us</a>
-              <a href="#contact" className="text-sm font-medium hover:text-primary transition-colors">Contact</a>
+            <div className="hidden items-center gap-6 lg:flex">
+              {sectionLinks.map((link) => (
+                <a
+                  key={link.id}
+                  href={linkHref(link.id)}
+                  className="text-sm font-medium text-foreground/75 transition-colors hover:text-primary"
+                >
+                  {link.label}
+                </a>
+              ))}
+              <a
+                href="/listings"
+                className="rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
+              >
+                View Listings
+              </a>
             </div>
-          </motion.div>
-        )}
-      </div>
-    </motion.nav>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
+                className="rounded-lg p-2 transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                aria-label={resolvedTheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              >
+                {resolvedTheme === 'dark' ? (
+                  <Sun className="size-5 text-primary" />
+                ) : (
+                  <Moon className="size-5 text-primary" />
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setMobileOpen((open) => !open)}
+                className="rounded-lg p-2 transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
+                aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-expanded={mobileOpen}
+                aria-controls="mobile-navigation"
+              >
+                {mobileOpen ? <X className="size-6" /> : <Menu className="size-6" />}
+              </button>
+            </div>
+          </div>
+
+          {mobileOpen && (
+            <div id="mobile-navigation" className="border-t border-border py-3 lg:hidden">
+              <div className="flex flex-col gap-1">
+                {sectionLinks.map((link) => (
+                  <a
+                    key={link.id}
+                    href={linkHref(link.id)}
+                    onClick={() => setMobileOpen(false)}
+                    className="rounded-lg px-3 py-3 text-sm font-medium transition-colors hover:bg-secondary hover:text-primary"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+                <a
+                  href="/listings"
+                  onClick={() => setMobileOpen(false)}
+                  className="mt-2 rounded-xl bg-primary px-4 py-3 text-center text-sm font-semibold text-primary-foreground"
+                >
+                  View Listings
+                </a>
+              </div>
+            </div>
+          )}
+        </div>
+      </motion.nav>
+      <div aria-hidden="true" className="h-20" />
+    </>
   )
 }

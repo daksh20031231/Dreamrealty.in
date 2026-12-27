@@ -42,11 +42,15 @@ export function About() {
               className="space-y-6 text-foreground/70 text-lg"
             >
               <p>
-                Dream Realty is a trusted real estate consultancy based in Bengaluru. We specialize in helping clients with property rentals, buying & selling, and full property management services.
+                Dream Realty is a Bengaluru real estate consultancy serving tenants, property owners, buyers, and sellers. For rentals, we help owners find tenants and manage properties while helping tenants find a home that fits.
               </p>
 
               <p>
-                Our goal is to provide smooth, transparent and professional real estate solutions from start to finish. With a team of experienced professionals, we ensure every transaction is seamless and beneficial for all parties involved.
+                Rental support includes painting, deep cleaning, rental agreements, tenant onboarding, and packers and movers partnerships. For buyers and sellers, we offer property marketing, interior design, real estate consultation, and assistance with Khata applications, property mutation, and BESCOM transfers.
+              </p>
+
+              <p>
+                We guide clients through each step with clear communication and practical support, and also assist with home loans and new project launches.
               </p>
 
               <p>

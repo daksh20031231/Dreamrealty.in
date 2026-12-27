@@ -1,16 +1,11 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono, Poppins } from 'next/font/google'
+import { Geist } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import Script from 'next/script'
 import { ThemeProvider } from '@/components/theme-provider'
 import './globals.css'
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
-const _poppins = Poppins({ 
-  subsets: ["latin"],
-  variable: "--font-poppins",
-  weight: ["400", "500", "600", "700"]
-});
+const geist = Geist({ subsets: ['latin'], variable: '--font-geist' })
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://dreamrealty.in'),
@@ -19,7 +14,7 @@ export const metadata: Metadata = {
     template: '%s | Dream Realty',
   },
   description:
-    'Dream Realty is a Bengaluru real estate consultancy for property rentals, buying, selling, property management, home loans, interiors, and new project launches.',
+    'Dream Realty helps Bengaluru owners and tenants with rentals, property management, painting, deep cleaning, agreements, and move-in support. Buyers and sellers can get property marketing, interiors, consultation, Khata, mutation, and BESCOM transfer assistance.',
   applicationName: 'Dream Realty',
   keywords: [
     'Dream Realty',
@@ -60,7 +55,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Dream Realty | Real Estate Consultants in Bengaluru',
     description:
-      'Find, rent, buy, sell, and manage properties in Bengaluru with Dream Realty. Explore premium listings and new project launches.',
+      'Rental services for Bengaluru owners and tenants, plus buyer and seller support for property marketing, interiors, consultation, Khata, mutation, and BESCOM transfers.',
     url: '/',
     siteName: 'Dream Realty',
     locale: 'en_IN',
@@ -78,7 +73,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Dream Realty | Real Estate Consultants in Bengaluru',
     description:
-      'Bengaluru property rentals, buying, selling, management, and new project launches from Dream Realty.',
+      'Bengaluru rental, property management, painting, cleaning, buyer and seller, Khata, mutation, and BESCOM support from Dream Realty.',
     images: ['/Hero_section_images/Provident Park Square.jpg'],
   },
   robots: {
@@ -104,9 +99,14 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{__html: `window.chtlConfig = { chatbotId: "7518683262" }`}} />
-        <script async data-id="7518683262" id="chtl-script" type="text/javascript" src="https://chatling.ai/js/embed.js"></script>
+        <Script
+          id="chtl-script"
+          data-id="7518683262"
+          src="https://chatling.ai/js/embed.js"
+          strategy="lazyOnload"
+        />
       </head>
-      <body className="font-sans antialiased">
+      <body className={`${geist.variable} font-sans antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
           {children}
           <Analytics />

@@ -1,12 +1,9 @@
-'use client'
-
 import { Navbar } from '@/components/navbar'
 import { Hero } from '@/components/hero'
+import { AudiencePathways } from '@/components/audience-pathways'
 import { About } from '@/components/about'
 import { Stats } from '@/components/stats'
 import { Services } from '@/components/services'
-import { FeaturedProperties } from '@/components/featured-properties'
-import { ChannelPartnerProjects } from '@/components/channel-partner-projects'
 import { RegionsServed } from '@/components/regions-served'
 import { WhyChooseUs } from '@/components/why-choose-us'
 import { JoinUs } from '@/components/join-us'
@@ -22,11 +19,10 @@ export default function Home() {
       <SeoJsonLd />
       <Navbar />
       <Hero />
-      <RegionsServed />
-      <ChannelPartnerProjects />
-      <FeaturedProperties />
+      <AudiencePathways />
       <About />
       <Services />
+      <RegionsServed />
       <LocalSeoContent />
       <WhyChooseUs />
       <Stats />

@@ -1,12 +1,13 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Facebook, Instagram } from 'lucide-react'
+import { Facebook, Instagram, Linkedin } from 'lucide-react'
 
 export function Footer() {
   const socialLinks = [
     { icon: Facebook, href: 'https://www.facebook.com/marketplace/profile/100015125535638/', label: 'Facebook' },
     { icon: Instagram, href: 'https://www.instagram.com/dreamrealtyservices/', label: 'Instagram' },
+    { icon: Linkedin, href: 'https://www.linkedin.com/in/dream-realty-services-llp-5b7036429/', label: 'LinkedIn' },
   ]
 
   return (
@@ -24,7 +25,7 @@ export function Footer() {
               <span className="font-bold text-lg text-foreground">Dream Realty</span>
             </div>
             <p className="text-foreground/60 text-sm">
-              Premium real estate solutions for rental, buying, selling, and property management.
+              Property services for Bengaluru owners, tenants, buyers, and sellers.
             </p>
           </motion.div>
 
@@ -37,11 +38,15 @@ export function Footer() {
             className="space-y-4"
           >
             <h4 className="font-semibold">Services</h4>
-            <ul className="space-y-2 text-sm">
-              <li><a href="#" className="text-foreground/60 hover:text-primary transition-colors">Rental Services</a></li>
-              <li><a href="#" className="text-foreground/60 hover:text-primary transition-colors">Buy & Sell</a></li>
-              <li><a href="#" className="text-foreground/60 hover:text-primary transition-colors">Property Management</a></li>
-              <li><a href="#" className="text-foreground/60 hover:text-primary transition-colors">Consultation</a></li>
+            <ul className="space-y-3 text-sm">
+              <li>
+                <p className="mb-1 font-semibold text-foreground">Rent</p>
+                <a href="/#services" className="text-foreground/60 hover:text-primary transition-colors">Tenant matching, management, painting, cleaning, agreements, onboarding, and moving support</a>
+              </li>
+              <li>
+                <p className="mb-1 font-semibold text-foreground">Buy or sell</p>
+                <a href="/#services" className="text-foreground/60 hover:text-primary transition-colors">Property marketing, interiors, consultation, Khata, mutation, and BESCOM support</a>
+              </li>
             </ul>
           </motion.div>
 
@@ -55,10 +60,11 @@ export function Footer() {
           >
             <h4 className="font-semibold">Company</h4>
             <ul className="space-y-2 text-sm">
-              <li><a href="#about" className="text-foreground/60 hover:text-primary transition-colors">About Us</a></li>
-              <li><a href="#" className="text-foreground/60 hover:text-primary transition-colors">Our Team</a></li>
-              <li><a href="#" className="text-foreground/60 hover:text-primary transition-colors">Blog</a></li>
-              <li><a href="#contact" className="text-foreground/60 hover:text-primary transition-colors">Contact</a></li>
+              <li><a href="/#about" className="text-foreground/60 hover:text-primary transition-colors">About Us</a></li>
+              <li><a href="/#regions" className="text-foreground/60 hover:text-primary transition-colors">Areas We Serve</a></li>
+              <li><a href="/listings" className="text-foreground/60 hover:text-primary transition-colors">Available Listings</a></li>
+              <li><a href="/#join-us" className="text-foreground/60 hover:text-primary transition-colors">Join Our Team</a></li>
+              <li><a href="/#contact" className="text-foreground/60 hover:text-primary transition-colors">Contact</a></li>
             </ul>
           </motion.div>
 
@@ -102,9 +108,7 @@ export function Footer() {
               © 2026 Dream Realty. All rights reserved.
             </p>
             <div className="flex space-x-6 mt-4 md:mt-0 text-sm">
-              <a href="#" className="text-foreground/60 hover:text-primary transition-colors">Privacy Policy</a>
-              <a href="#" className="text-foreground/60 hover:text-primary transition-colors">Terms of Service</a>
-              <a href="#" className="text-foreground/60 hover:text-primary transition-colors">Contact</a>
+              <a href="/#contact" className="text-foreground/60 hover:text-primary transition-colors">Contact</a>
             </div>
           </div>
         </div>
